@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Booking Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ServiceHub</h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Book Services Easily</h1>
+            <p>
+                Explore available services, check prices
+                and find a convenient time slot.
+            </p>
+            <a href="#services" class="hero-btn">
+                Explore Services
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+
+        <h2>Our Available Services</h2>
+        <p class="section-text">
+            Explore our available service options.
+        </p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search services..."
+            aria-label="Search services"
+        >
+
+        <div id="serviceContainer" class="service-container">
+            <p>Loading services...</p>
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About ServiceHub</h2>
+        <p>
+            ServiceHub is a simulated service booking
+            website designed to display service details,
+            prices, durations and available time slots.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: support@servicehub.example</p>
+        <p>© 2026 ServiceHub. Practice Project.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
