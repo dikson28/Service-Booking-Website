@@ -57,6 +57,47 @@
 
     </section>
 
+    <!-- Task 2: Booking Form -->
+<section id="booking" class="booking-section">
+
+    <h2>Book Your Service</h2>
+    <p>Fill in the details to book your selected service.</p>
+
+    <form id="bookingForm" novalidate>
+
+        <label for="customerName">Customer Name</label>
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your name"
+        >
+        <small class="error" id="nameError"></small>
+
+        <label for="serviceSelect">Select Service</label>
+        <select id="serviceSelect">
+            <option value="">Choose a service</option>
+        </select>
+        <small class="error" id="serviceError"></small>
+
+        <div id="serviceDetails"></div>
+
+        <label for="bookingDate">Booking Date</label>
+        <input type="date" id="bookingDate">
+        <small class="error" id="dateError"></small>
+
+        <label for="bookingSlot">Available Time Slot</label>
+        <select id="bookingSlot">
+            <option value="">Select a time slot</option>
+        </select>
+        <small class="error" id="slotError"></small>
+
+        <button type="submit">Confirm Booking</button>
+
+        <p id="bookingMessage" role="status"></p>
+
+    </form>
+</section>
+
     <!-- About Section -->
     <section class="about" id="about">
         <h2>About ServiceHub</h2>

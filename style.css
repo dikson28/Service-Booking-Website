@@ -245,3 +245,81 @@ footer h2 {
         gap: 12px;
     }
 }
+/* Task 2 Booking Form */
+
+.booking-section {
+    padding: 50px 20px;
+    background: #f4f7fb;
+    text-align: center;
+}
+
+.booking-section h2 {
+    color: #173b63;
+    margin-bottom: 10px;
+}
+
+#bookingForm {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+#bookingForm label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#bookingForm input,
+#bookingForm select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+#bookingForm button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#bookingForm button:hover {
+    background: #104c80;
+}
+
+.error {
+    display: block;
+    color: #d62828;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+#bookingMessage {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+#serviceDetails {
+    margin-top: 12px;
+    padding: 12px;
+    background: #edf4fb;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    #bookingForm {
+        padding: 18px;
+    }
+}
