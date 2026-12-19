@@ -1,4 +1,4 @@
-// TASK 1 + TASK 2: SERVICE BOOKING WEBSITE
+// TASK 1 + TASK 2 + TASK 3: SERVICE BOOKING WEBSITE
 
 const serviceContainer = document.getElementById("serviceContainer");
 const searchInput = document.getElementById("searchInput");
@@ -15,6 +15,7 @@ let allServices = [];
 
 // Set today's date as the minimum booking date
 const today = new Date();
+
 const localToday = [
     today.getFullYear(),
     String(today.getMonth() + 1).padStart(2, "0"),
@@ -23,40 +24,30 @@ const localToday = [
 
 bookingDate.min = localToday;
 
-// Load CSV data
+// TASK 3: Load services using Mock API
 async function loadServices() {
-    try {
-        const response = await fetch("./practice-data.csv");
+    serviceContainer.textContent = "Loading services...";
 
-        if (!response.ok) {
-            throw new Error("Unable to load practice-data.csv");
+    try {
+        const data = await getMockServices();
+
+        // Support JSON array or an object containing services
+        allServices = Array.isArray(data) ? data : data.services;
+
+        if (!Array.isArray(allServices)) {
+            throw new Error("Invalid service data format.");
         }
 
-        const csvText = await response.text();
-        const rows = csvText.trim().split(/\r?\n/);
-
-        const headers = rows[0]
-            .replace(/^\uFEFF/, "")
-            .split(",")
-            .map(h => h.trim().toLowerCase());
-
-        allServices = rows.slice(1).map(row => {
-            const values = row.split(",");
-            const service = {};
-
-            headers.forEach((header, index) => {
-                service[header] = (values[index] || "").trim();
-            });
-
-            return service;
-        }).filter(service => service.service_id);
+        allServices = allServices.filter(service => service.service_id);
 
         displayServices(allServices);
         populateBookingServices();
 
     } catch (error) {
-        serviceContainer.textContent = error.message;
-        console.error(error);
+        serviceContainer.textContent =
+            "Unable to load services. Please try again.";
+
+        console.error("Mock API Error:", error);
     }
 }
 
@@ -80,7 +71,8 @@ function displayServices(services) {
         id.textContent = "Service ID: " + service.service_id;
 
         const duration = document.createElement("p");
-        duration.textContent = "Duration: " + service.duration_min + " minutes";
+        duration.textContent =
+            "Duration: " + service.duration_min + " minutes";
 
         const price = document.createElement("p");
         price.textContent = "Price: ₹" + service.price;
@@ -93,13 +85,13 @@ function displayServices(services) {
     });
 }
 
-// Task 1 search functionality
+// Task 1: Search functionality
 searchInput.addEventListener("input", function () {
     const searchValue = this.value.trim().toLowerCase();
 
     const filteredServices = allServices.filter(service =>
-        service.name.toLowerCase().includes(searchValue) ||
-        service.service_id.toLowerCase().includes(searchValue)
+        String(service.name).toLowerCase().includes(searchValue) ||
+        String(service.service_id).toLowerCase().includes(searchValue)
     );
 
     displayServices(filteredServices);
@@ -107,11 +99,15 @@ searchInput.addEventListener("input", function () {
 
 // Fill service dropdown
 function populateBookingServices() {
+    serviceSelect.innerHTML =
+        '<option value="">Select a service</option>';
+
     allServices.forEach(service => {
         const option = document.createElement("option");
 
         option.value = service.service_id;
-        option.textContent = service.name + " (" + service.service_id + ")";
+        option.textContent =
+            service.name + " (" + service.service_id + ")";
 
         serviceSelect.appendChild(option);
     });
@@ -119,12 +115,12 @@ function populateBookingServices() {
 
 // Show selected service details and available slot
 serviceSelect.addEventListener("change", function () {
-
     const selectedService = allServices.find(
-        service => service.service_id === this.value
+        service => String(service.service_id) === this.value
     );
 
     serviceDetails.textContent = "";
+
     bookingSlot.innerHTML =
         '<option value="">Select a time slot</option>';
 
@@ -143,8 +139,8 @@ serviceSelect.addEventListener("change", function () {
     option.textContent = selectedService.available_slot;
 
     bookingSlot.appendChild(option);
-
 });
+
 // Show validation errors
 function showError(id, message) {
     document.getElementById(id).textContent = message;
@@ -156,23 +152,28 @@ function clearErrors() {
         .forEach(id => showError(id, ""));
 }
 
-// Booking form validation
-bookingForm.addEventListener("submit", function (event) {
+// TASK 2 + TASK 3: Booking form with Mock API
+bookingForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     clearErrors();
+
     bookingMessage.textContent = "";
     bookingMessage.style.color = "green";
 
     let valid = true;
 
     const name = customerName.value.trim();
+
     const selectedService = allServices.find(
-        service => service.service_id === serviceSelect.value
+        service => String(service.service_id) === serviceSelect.value
     );
 
     if (!/^[A-Za-z][A-Za-z .'-]{1,49}$/.test(name)) {
-        showError("nameError", "Enter a valid name (at least 2 letters).");
+        showError(
+            "nameError",
+            "Enter a valid name (at least 2 letters)."
+        );
         valid = false;
     }
 
@@ -190,7 +191,10 @@ bookingForm.addEventListener("submit", function (event) {
     }
 
     if (!bookingSlot.value) {
-        showError("slotError", "Please select an available time slot.");
+        showError(
+            "slotError",
+            "Please select an available time slot."
+        );
         valid = false;
     }
 
@@ -201,18 +205,66 @@ bookingForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // Simulated booking confirmation only
-    bookingMessage.style.color = "green";
-    bookingMessage.textContent =
-        "Booking successful! Your demo booking details: " +
-        selectedService.name + " | Date: " +
-        bookingDate.value + " | Time: " + bookingSlot.value;
+    // TASK 3: Show booking loading state
+    const submitButton = bookingForm.querySelector(
+        'button[type="submit"]'
+    );
 
-    bookingForm.reset();
-    bookingDate.min = localToday;
-    serviceDetails.textContent = "";
-    bookingSlot.innerHTML =
-        '<option value="">Select a time slot</option>';
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Processing...";
+    }
+
+    bookingMessage.style.color = "blue";
+    bookingMessage.textContent = "Processing your booking...";
+
+    try {
+        // Send booking data to Mock API
+        const bookingData = {
+            name: name,
+            service_id: selectedService.service_id,
+            date: bookingDate.value,
+            time_slot: bookingSlot.value
+        };
+
+        const response = await createMockBooking(bookingData);
+
+        if (!response.success) {
+            throw new Error("Booking could not be completed.");
+        }
+
+        bookingMessage.style.color = "green";
+
+        bookingMessage.textContent =
+            response.message +
+            " Booking ID: " + response.booking.booking_id +
+            " | Service: " + selectedService.name +
+            " | Date: " + bookingDate.value +
+            " | Time: " + bookingSlot.value;
+
+        bookingForm.reset();
+
+        bookingDate.min = localToday;
+
+        serviceDetails.textContent = "";
+
+        bookingSlot.innerHTML =
+            '<option value="">Select a time slot</option>';
+
+    } catch (error) {
+        bookingMessage.style.color = "red";
+
+        bookingMessage.textContent =
+            "Booking failed: " + error.message;
+
+        console.error("Booking API Error:", error);
+
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "Confirm Booking";
+        }
+    }
 });
 
 // Start website
