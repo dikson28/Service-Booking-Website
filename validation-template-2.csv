@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal Input,Booking successful with Booking ID,Booking successful and Booking ID displayed,Pass,Task 3 Screenshots/Task3_Successful_Booking.png
+T02,Missing or empty input,Validation errors should appear,All required field errors displayed and booking blocked,Pass,Task 3 Screenshots/Task3_Empty_Input_Validation.png
+T03,Constraint violation,Invalid name error should appear,Invalid name error displayed and booking blocked,Pass,Task 3 Screenshots/Task3_Invalid_Name_Validation.png
