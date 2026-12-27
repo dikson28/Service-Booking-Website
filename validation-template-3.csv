@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Mobile Services,Service cards should display correctly on mobile,Service cards displayed in mobile view,Pass,Task 4 Screenshots/Task4_Mobile_Services.png
+T02,Mobile Booking Form,Booking form should fit the mobile screen,Booking form displayed in mobile view,Pass,Task 4 Screenshots/Task4_Mobile_Booking_Form.png
+T03,Keyboard Testing,Form fields and buttons should be accessible using Tab,Keyboard navigation was tested using Tab,Pass,Task 4 Screenshots/Task4_Keyboard_Testing.png
+T04,Successful Booking,Booking confirmation and ID should appear,Booking confirmation and ID appeared,Pass,Task 4 Screenshots/Task4_Successful_Booking.png
+T05,Empty Input,Validation errors should appear,Required field errors appeared,Pass,Task 4 Screenshots/Task4_Empty_Input_Testing.png
+T06,Failed Request,Error message should appear when API request fails,Unable to load services error appeared,Pass,Task 4 Screenshots/Task4_Failed_Request.png
+T07,Invalid Name,Invalid name should be rejected,Invalid name validation error appeared,Pass,Task 4 Screenshots/Task4_Invalid_Input_Testing.png
